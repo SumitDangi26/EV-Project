@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EV Charge India — Smart EV Charging Platform</title>
+<meta name="description" content="Find nearby EV charging stations, check real-time availability and book your charging slot instantly." />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/landing.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+      <span>EV <span class="gradient-text">Charge</span> India</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#stats">Impact</a>
+      <a href="dashboard.html">Admin</a>
+    </div>
+    <div class="nav-actions">
+      <a href="app.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="app.html" class="btn btn-primary btn-sm">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="orb orb-green" style="width:500px;height:500px;top:-100px;left:-150px;"></div>
+  <div class="orb orb-purple" style="width:400px;height:400px;bottom:0;right:-100px;"></div>
+  <div class="orb orb-cyan" style="width:300px;height:300px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot dot-green" style="position:relative;"></div>
+      <span>Live — 15 stations across India</span>
+    </div>
+    <h1 class="hero-title">
+      Find, Book & Charge<br/>
+      <span class="gradient-text">Smarter. Faster.</span>
+    </h1>
+    <p class="hero-desc">
+      India's most intelligent EV charging platform. Discover nearby stations,
+      check real-time slot availability, and reserve your spot in seconds.
+    </p>
+    <div class="hero-actions">
+      <a href="app.html" class="btn btn-primary btn-lg">
+        <i class="fa-solid fa-location-dot"></i> Find Stations Near Me
+      </a>
+      <a href="#how" class="btn btn-outline btn-lg">
+        <i class="fa-solid fa-play"></i> See How It Works
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-num" data-target="15">0</span><span class="stat-label">Stations</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="stat-num" data-target="142">0</span><span class="stat-label">Slots</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">Cities</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="stat-num" data-target="2400">0</span><span class="stat-label">Bookings</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="dashboard-preview glass-strong">
+      <div class="preview-header">
+        <div class="preview-dots"><span></span><span></span><span></span></div>
+        <span class="preview-title">Live Station Map</span>
+        <div class="preview-live"><span class="dot dot-green" style="position:relative;"></span> LIVE</div>
+      </div>
+      <div class="preview-map-area">
+        <div class="map-grid"></div>
+        <!-- Fake map pins -->
+        <div class="map-pin pin-green" style="top:28%;left:35%;" title="BKC Mumbai"><i class="fa-solid fa-bolt"></i></div>
+        <div class="map-pin pin-green" style="top:15%;left:65%;" title="Andheri"><i class="fa-solid fa-bolt"></i></div>
+        <div class="map-pin pin-amber" style="top:55%;left:25%;" title="Powai"><i class="fa-solid fa-bolt"></i></div>
+        <div class="map-pin pin-red"   style="top:45%;left:70%;" title="Cyber City"><i class="fa-solid fa-bolt"></i></div>
+        <div class="map-pin pin-green" style="top:70%;left:50%;" title="MG Road"><i class="fa-solid fa-bolt"></i></div>
+        <div class="map-pin pin-green" style="top:80%;left:30%;" title="Whitefield"><i class="fa-solid fa-bolt"></i></div>
+        <!-- Station info pop -->
+        <div class="map-popup glass">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="dot dot-green" style="position:relative;"></div>
+            <strong style="font-size:13px;">PowerGrid Hub — BKC</strong>
+          </div>
+          <div style="font-size:12px;color:var(--txt-secondary);margin-bottom:8px;">6 / 10 slots available</div>
+          <div class="preview-slots">
+            <div class="pslot avail"></div><div class="pslot avail"></div>
+            <div class="pslot avail"></div><div class="pslot busy"></div>
+            <div class="pslot busy"></div><div class="pslot avail"></div>
+            <div class="pslot busy"></div><div class="pslot avail"></div>
+            <div class="pslot avail"></div><div class="pslot busy"></div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--green);font-weight:600;">₹18/kWh · DC Fast Available</div>
+        </div>
+      </div>
+      <div class="preview-footer">
+        <div class="pfooter-item"><i class="fa-solid fa-bolt" style="color:var(--green)"></i> 6 slots free</div>
+        <div class="pfooter-item"><i class="fa-solid fa-clock" style="color:var(--cyan)"></i> 0 min wait</div>
+        <div class="pfooter-item"><i class="fa-solid fa-route" style="color:var(--amber)"></i> 1.2 km away</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-label">Core Capabilities</div>
+    <h2 class="section-title">Everything you need for<br/><span class="gradient-text">hassle-free charging</span></h2>
+    <div class="features-grid">
+      <div class="feature-card glass">
+        <div class="feat-icon feat-green"><i class="fa-solid fa-location-dot"></i></div>
+        <h3>Real-Time Discovery</h3>
+        <p>GPS-powered station locator finds all nearby chargers instantly with live availability status and accurate distance.</p>
+        <div class="feat-tags"><span class="badge badge-green">GPS</span><span class="badge badge-blue">Live Data</span></div>
+      </div>
+      <div class="feature-card glass">
+        <div class="feat-icon feat-cyan"><i class="fa-solid fa-calendar-check"></i></div>
+        <h3>Slot Booking</h3>
+        <p>Reserve your exact charging slot in advance. Choose date, time, charger type and get an instant QR-code confirmation.</p>
+        <div class="feat-tags"><span class="badge badge-blue">QR Confirm</span><span class="badge badge-purple">Pre-book</span></div>
+      </div>
+      <div class="feature-card glass featured-card">
+        <div class="featured-glow"></div>
+        <div class="feat-icon feat-purple"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Smart Recommendations</h3>
+        <p>AI-powered suggestions based on your battery level, destination, and route to find the optimal charging stop.</p>
+        <div class="feat-tags"><span class="badge badge-purple">AI Powered</span><span class="badge badge-green">Route-aware</span></div>
+      </div>
+      <div class="feature-card glass">
+        <div class="feat-icon feat-amber"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Live Availability</h3>
+        <p>Real-time slot status updated every few seconds. See exactly which charger type and power level is free right now.</p>
+        <div class="feat-tags"><span class="badge badge-amber">8s Updates</span><span class="badge badge-green">DC / AC / CCS</span></div>
+      </div>
+      <div class="feature-card glass">
+        <div class="feat-icon feat-cyan"><i class="fa-solid fa-route"></i></div>
+        <h3>Navigation & ETA</h3>
+        <p>One-tap navigation to your chosen station with real-time ETA. Integrated with Google Maps for seamless routing.</p>
+        <div class="feat-tags"><span class="badge badge-blue">Maps</span><span class="badge badge-amber">ETA</span></div>
+      </div>
+      <div class="feature-card glass">
+        <div class="feat-icon feat-red"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Secure Payments</h3>
+        <p>Pay per session with full transaction transparency. Cancel any booking with one click and get instant refunds.</p>
+        <div class="feat-tags"><span class="badge badge-red">Secure</span><span class="badge badge-green">Instant Refund</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">Charge in <span class="gradient-text">3 simple steps</span></h2>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3>Find a Station</h3>
+        <p>Share your location to instantly see all nearby EV charging stations with real-time slot availability on an interactive map.</p>
+      </div>
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fa-solid fa-clock"></i></div>
+        <h3>Book Your Slot</h3>
+        <p>Select your preferred charger type, time, and duration. Enter your vehicle details and confirm — get a QR code instantly.</p>
+      </div>
+      <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fa-solid fa-charging-station"></i></div>
+        <h3>Arrive & Charge</h3>
+        <p>Navigate to the station, scan your QR code at the charger, and plug in. Track your session live and get notified when done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS BANNER ===== -->
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-banner glass-strong">
+      <div class="stat-item">
+        <div class="stat-big gradient-text">99.2%</div>
+        <div class="stat-desc">Uptime SLA</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-big gradient-text">&lt;30s</div>
+        <div class="stat-desc">Booking time</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-big gradient-text">8s</div>
+        <div class="stat-desc">Avg. refresh rate</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-big gradient-text">₹10–18</div>
+        <div class="stat-desc">Per kWh</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-big gradient-text">8</div>
+        <div class="stat-desc">Cities covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHARGER TYPES ===== -->
+<section class="chargers-section">
+  <div class="container">
+    <div class="section-label">Supported Standards</div>
+    <h2 class="section-title">All charger types, <span class="gradient-text">one platform</span></h2>
+    <div class="chargers-grid">
+      <div class="charger-card glass">
+        <div class="charger-icon" style="background:linear-gradient(135deg,rgba(0,255,135,0.2),rgba(0,255,135,0.05));">
+          <i class="fa-solid fa-bolt" style="color:var(--green);font-size:28px;"></i>
+        </div>
+        <h3>DC Fast Charger</h3>
+        <div class="charger-power">Up to 150 kW</div>
+        <p>Charge to 80% in 30–45 minutes. Ideal for on-the-go top-ups during travel.</p>
+        <div class="charger-price">₹18 / kWh</div>
+      </div>
+      <div class="charger-card glass">
+        <div class="charger-icon" style="background:linear-gradient(135deg,rgba(96,239,255,0.2),rgba(96,239,255,0.05));">
+          <i class="fa-solid fa-plug-circle-bolt" style="color:var(--cyan);font-size:28px;"></i>
+        </div>
+        <h3>AC Level 2</h3>
+        <div class="charger-power">Up to 22 kW</div>
+        <p>Standard charging for overnight or workplace charging. Cost-effective and widely available.</p>
+        <div class="charger-price">₹10 / kWh</div>
+      </div>
+      <div class="charger-card glass">
+        <div class="charger-icon" style="background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(124,58,237,0.05));">
+          <i class="fa-solid fa-plug" style="color:#A78BFA;font-size:28px;"></i>
+        </div>
+        <h3>CCS2 Combo</h3>
+        <div class="charger-power">Up to 50 kW</div>
+        <p>Combined Charging System for next-gen EVs. Compatible with most modern electric vehicles.</p>
+        <div class="charger-price">₹14 / kWh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="orb orb-green" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="container">
+    <div class="cta-card glass-strong">
+      <div class="cta-badge badge badge-green"><i class="fa-solid fa-rocket"></i> Launch App</div>
+      <h2 class="cta-title">Ready to charge smarter?</h2>
+      <p class="cta-desc">Join thousands of EV drivers already using EV Charge India to save time and charge with confidence.</p>
+      <div class="cta-actions">
+        <a href="app.html" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-map"></i> Open Station Map
+        </a>
+        <a href="dashboard.html" class="btn btn-outline btn-lg">
+          <i class="fa-solid fa-gauge-high"></i> Admin Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:12px;">
+          <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+          <span style="font-size:20px;font-weight:700;">EV <span class="gradient-text">Charge</span> India</span>
+        </div>
+        <p style="color:var(--txt-secondary);font-size:14px;max-width:260px;">
+          Smart EV charging platform connecting drivers to stations across India.
+        </p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="footer-col-title">Platform</div>
+          <a href="app.html">Find Stations</a>
+          <a href="app.html">Book a Slot</a>
+          <a href="dashboard.html">Admin Panel</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Charger Types</div>
+          <a href="#">DC Fast Charging</a>
+          <a href="#">AC Level 2</a>
+          <a href="#">CCS2 Combo</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Cities</div>
+          <a href="#">Mumbai</a><a href="#">Delhi & NCR</a>
+          <a href="#">Bengaluru</a><a href="#">Hyderabad</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 EV Charge India — Built for smart mobility</p>
+      <p style="color:var(--txt-muted);">Prototype · Powered by Leaflet & OpenStreetMap</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Counter animation
+const counters = document.querySelectorAll('.stat-num');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString();
+        if (current >= target) clearInterval(timer);
+      }, 25);
+      observer.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => observer.observe(c));
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Hamburger
+document.getElementById('hamburger').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.querySelector('.nav-links').classList.toggle('open');
+});
+</script>
+</body>
+</html>

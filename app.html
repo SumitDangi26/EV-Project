@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Station Map — EV Charge India</title>
+<meta name="description" content="Find and book EV charging slots near you in real-time." />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/app.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <header class="app-topbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+      <span style="font-size:16px;font-weight:700;">EV <span class="gradient-text">Charge</span></span>
+    </a>
+
+    <button class="icon-btn" id="sidebar-toggle" title="Toggle Sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="topbar-search">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="search-input" placeholder="Search city, station or network…" />
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="locate-btn" title="Use My Location">
+        <i class="fa-solid fa-location-crosshairs"></i>
+      </button>
+      <button class="icon-btn" id="notif-btn" title="Notifications" style="position:relative;">
+        <i class="fa-solid fa-bell"></i>
+        <div class="notif-badge" id="notif-count">0</div>
+      </button>
+      <a href="dashboard.html" class="icon-btn" title="Admin Dashboard">
+        <i class="fa-solid fa-gauge-high"></i>
+      </a>
+      <div class="user-avatar" id="user-btn" title="My Bookings">SK</div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="app-body">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-left" id="sidebar-left">
+      <div class="sidebar-header">
+        <!-- Tabs -->
+        <div class="tab-group sidebar-tabs" id="sidebar-tabs">
+          <button class="tab-btn active" data-tab="stations">Stations</button>
+          <button class="tab-btn" data-tab="bookings">My Bookings</button>
+        </div>
+
+        <!-- Stations filters (only shown on stations tab) -->
+        <div id="filter-section">
+          <div class="filter-row" id="availability-filters">
+            <button class="filter-chip active" data-filter="all"><span class="dot dot-green"></span>All</button>
+            <button class="filter-chip" data-filter="available"><span class="dot dot-green"></span>Available</button>
+            <button class="filter-chip" data-filter="limited"><span class="dot dot-amber"></span>Limited</button>
+          </div>
+          <select class="filter-select" id="charger-filter" style="margin-bottom:8px;">
+            <option value="all">All Charger Types</option>
+            <option value="DC Fast">DC Fast Charger</option>
+            <option value="AC Level 2">AC Level 2</option>
+            <option value="CCS2">CCS2 Combo</option>
+          </select>
+          <select class="filter-select" id="city-filter">
+            <option value="all">All Cities</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Gurugram">Gurugram</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Noida">Noida</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sidebar-count" id="sidebar-count">Loading stations…</div>
+
+      <!-- Station list (tab 1) -->
+      <div class="station-list" id="station-list"></div>
+
+      <!-- Bookings list (tab 2) -->
+      <div class="bookings-list" id="bookings-list" style="display:none;"></div>
+    </aside>
+
+    <!-- MAP -->
+    <div class="map-container">
+      <div id="map"></div>
+
+      <!-- Map live indicator -->
+      <div class="map-refresh">
+        <div class="refresh-dot"></div>
+        <span id="refresh-label">Live · updated just now</span>
+      </div>
+
+      <!-- Map controls -->
+      <div class="map-controls">
+        <button class="map-ctrl-btn" id="zoom-in"  title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+        <button class="map-ctrl-btn" id="zoom-out" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+        <button class="map-ctrl-btn" id="fit-all"  title="Fit All Stations"><i class="fa-solid fa-expand"></i></button>
+      </div>
+
+      <!-- Legend -->
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Available</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Limited (≤2)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Full</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <aside class="panel-right hidden" id="panel-right">
+      <div class="panel-header">
+        <h3 id="panel-title">Station Details</h3>
+        <button class="panel-close" id="panel-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="panel-right-inner">
+        <div class="station-detail" id="station-detail"></div>
+      </div>
+      <div class="panel-actions" id="panel-actions">
+        <button class="btn btn-outline" id="nav-btn"><i class="fa-solid fa-route"></i> Navigate</button>
+        <button class="btn btn-primary" id="book-btn"><i class="fa-solid fa-calendar-check"></i> Book Slot</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal-box booking-modal" id="booking-modal-box">
+    <button class="modal-close" id="booking-modal-close"><i class="fa-solid fa-xmark"></i></button>
+    <div id="booking-step-1">
+      <h2>Book a Charging Slot</h2>
+      <p class="sub" id="booking-station-name"></p>
+
+      <div class="form-group">
+        <label class="form-label">Select Available Slot</label>
+        <div class="slot-select-grid" id="slot-select-grid"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date &amp; Time</label>
+        <input type="datetime-local" class="form-input" id="booking-datetime" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Charging Duration</label>
+        <select class="form-input" id="booking-duration">
+          <option value="30">30 minutes</option>
+          <option value="60" selected>1 hour</option>
+          <option value="90">1.5 hours</option>
+          <option value="120">2 hours</option>
+          <option value="180">3 hours</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vehicle Number</label>
+        <input type="text" class="form-input" id="booking-vehicle" placeholder="e.g. MH 01 AB 1234" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">EV Model</label>
+        <input type="text" class="form-input" id="booking-model" placeholder="e.g. Tata Nexon EV" />
+      </div>
+
+      <div class="booking-summary" id="booking-summary" style="display:none;">
+        <div class="booking-summary-row"><span>Slot</span><span id="bs-slot">—</span></div>
+        <div class="booking-summary-row"><span>Type</span><span id="bs-type">—</span></div>
+        <div class="booking-summary-row"><span>Power</span><span id="bs-power">—</span></div>
+        <div class="booking-summary-row"><span>Duration</span><span id="bs-duration">—</span></div>
+        <div class="booking-summary-row"><span>Rate</span><span id="bs-rate">—</span></div>
+        <div class="booking-summary-row total"><span>Est. Cost</span><span id="bs-cost" class="gradient-text">—</span></div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;padding:14px;" id="confirm-booking-btn">
+        <i class="fa-solid fa-lock"></i> Confirm Booking
+      </button>
+    </div>
+
+    <!-- Confirmation screen -->
+    <div id="booking-step-2" style="display:none;">
+      <div class="confirm-screen">
+        <div style="font-size:48px;margin-bottom:12px;">⚡</div>
+        <div class="confirm-id" id="confirm-booking-id"></div>
+        <div style="font-size:14px;color:var(--green);font-weight:600;margin-bottom:8px;">Booking Confirmed!</div>
+        <div class="confirm-desc">
+          Show this QR code at the charger or use your booking ID to start your session.
+        </div>
+        <div class="qr-box">
+          <canvas id="qr-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="confirm-details booking-summary" id="confirm-summary"></div>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <button class="btn btn-outline" style="flex:1;" id="close-confirm-btn">Done</button>
+          <button class="btn btn-primary" style="flex:1;" id="view-bookings-btn">View Bookings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

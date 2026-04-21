@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Admin Dashboard — EV Charge India</title>
+<link rel="stylesheet" href="css/styles.css"/>
+<link rel="stylesheet" href="css/dashboard.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="dash-shell">
+
+  <!-- SIDEBAR NAV -->
+  <nav class="dash-nav">
+    <div class="dash-logo">
+      <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+      <span>EV <span class="gradient-text">Admin</span></span>
+    </div>
+    <div class="nav-section-label">Overview</div>
+    <a href="#" class="dash-nav-item active" data-page="overview"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+    <a href="#" class="dash-nav-item" data-page="stations"><i class="fa-solid fa-charging-station"></i><span>Stations</span></a>
+    <a href="#" class="dash-nav-item" data-page="bookings"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <div class="nav-section-label">Analytics</div>
+    <a href="#" class="dash-nav-item" data-page="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a href="#" class="dash-nav-item" data-page="revenue"><i class="fa-solid fa-indian-rupee-sign"></i><span>Revenue</span></a>
+    <div class="nav-section-label">System</div>
+    <a href="app.html" class="dash-nav-item"><i class="fa-solid fa-map-location-dot"></i><span>Live Map</span></a>
+    <a href="index.html" class="dash-nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <div class="dash-nav-footer">
+      <div class="dash-user-card glass">
+        <div class="user-avatar" style="width:32px;height:32px;font-size:12px;">AD</div>
+        <div><div style="font-size:13px;font-weight:600;">Admin</div><div style="font-size:11px;color:var(--txt-muted);">Super Admin</div></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- TOP BAR -->
+    <header class="dash-topbar">
+      <div>
+        <h1 class="dash-page-title" id="page-title">Dashboard Overview</h1>
+        <div class="dash-page-sub" id="page-sub">Real-time monitoring · Last updated <span id="last-update">just now</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="live-indicator"><div class="refresh-dot"></div>LIVE</div>
+        <button class="btn btn-primary" onclick="window.location.href='app.html'">
+          <i class="fa-solid fa-map"></i> Open Map
+        </button>
+      </div>
+    </header>
+
+    <!-- PAGE: OVERVIEW -->
+    <div class="dash-page" id="page-overview">
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <!-- Charts row -->
+      <div class="charts-row">
+        <div class="chart-card glass">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Station Utilization</div>
+              <div class="chart-sub">Real-time slot occupancy across all stations</div>
+            </div>
+          </div>
+          <canvas id="utilization-chart" height="220"></canvas>
+        </div>
+        <div class="chart-card glass" style="max-width:340px;">
+          <div class="chart-header">
+            <div class="chart-title">Charger Type Mix</div>
+            <div class="chart-sub">Distribution of slot types</div>
+          </div>
+          <canvas id="charger-pie" height="220"></canvas>
+          <div id="pie-legend" class="pie-legend"></div>
+        </div>
+      </div>
+
+      <!-- Booking Trend -->
+      <div class="chart-card glass" style="margin-bottom:24px;">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Booking Trends — Last 7 Days</div>
+            <div class="chart-sub">Simulated historical booking volume</div>
+          </div>
+        </div>
+        <canvas id="bookings-trend" height="160"></canvas>
+      </div>
+
+      <!-- Station Status Table -->
+      <div class="glass" style="border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px;">
+        <div class="table-header">
+          <div class="chart-title">Live Station Status</div>
+          <span class="badge badge-green">Auto-refresh</span>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table" id="status-table"></table>
+        </div>
+      </div>
+
+    </div><!-- /overview -->
+
+    <!-- PAGE: STATIONS -->
+    <div class="dash-page" id="page-stations" style="display:none;">
+      <div class="glass" style="border-radius:var(--radius-lg);overflow:hidden;">
+        <div class="table-header">
+          <div class="chart-title">All Charging Stations</div>
+          <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Station</button>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table" id="stations-table"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: BOOKINGS -->
+    <div class="dash-page" id="page-bookings" style="display:none;">
+      <div class="glass" style="border-radius:var(--radius-lg);overflow:hidden;">
+        <div class="table-header">
+          <div class="chart-title">All Bookings</div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="booking-search" placeholder="Search booking ID…"
+              style="padding:7px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--txt-primary);font-size:13px;width:200px;"/>
+            <select id="booking-status-filter" style="padding:7px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--txt-primary);font-size:13px;">
+              <option value="all">All Status</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="dash-table" id="bookings-table"></table>
+        </div>
+        <div id="no-bookings" style="display:none;" class="empty-state">
+          <i class="fa-solid fa-calendar-xmark"></i>
+          <p>No bookings yet. Go to the map and book a slot to see it here.</p>
+          <a href="app.html" class="btn btn-primary" style="margin-top:12px;display:inline-flex;">Open Map</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: ANALYTICS -->
+    <div class="dash-page" id="page-analytics" style="display:none;">
+      <div class="charts-row" style="margin-bottom:24px;">
+        <div class="chart-card glass">
+          <div class="chart-title" style="margin-bottom:4px;">Peak Hours Analysis</div>
+          <div class="chart-sub" style="margin-bottom:16px;">Hourly demand pattern (simulated)</div>
+          <canvas id="peak-hours-chart" height="220"></canvas>
+        </div>
+        <div class="chart-card glass">
+          <div class="chart-title" style="margin-bottom:4px;">City-wise Utilization</div>
+          <div class="chart-sub" style="margin-bottom:16px;">Slot usage per city</div>
+          <canvas id="city-chart" height="220"></canvas>
+        </div>
+      </div>
+      <div class="chart-card glass">
+        <div class="chart-title" style="margin-bottom:4px;">Revenue vs Demand — 30 Day Forecast (AI)</div>
+        <div class="chart-sub" style="margin-bottom:16px;">AI-predicted demand and revenue projection</div>
+        <canvas id="forecast-chart" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- PAGE: REVENUE -->
+    <div class="dash-page" id="page-revenue" style="display:none;">
+      <div class="kpi-grid" id="revenue-kpi"></div>
+      <div class="chart-card glass" style="margin-bottom:24px;">
+        <div class="chart-title" style="margin-bottom:4px;">Revenue Breakdown by Charger Type</div>
+        <div class="chart-sub" style="margin-bottom:16px;">Monthly revenue per charger category</div>
+        <canvas id="revenue-chart" height="200"></canvas>
+      </div>
+      <div class="chart-card glass">
+        <div class="chart-title" style="margin-bottom:4px;">Transaction Volume (Last 30 Days)</div>
+        <div class="chart-sub" style="margin-bottom:16px;">Daily transaction count and value</div>
+        <canvas id="txn-chart" height="180"></canvas>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
